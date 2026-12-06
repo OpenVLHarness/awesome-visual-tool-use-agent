@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Visual Tool-Use Agents</title>
+<meta name="description" content="A curated paper list of visual tool-use agents: multimodal models that act on images, videos, screens, and the web through tools.">
+<style>
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --link: #0b62c4; --border: #e3e6ea;
+  --chip: #f3f5f7; --chip-on: #1f2328; --chip-on-fg: #ffffff; --card: #ffffff; --accent: #0b62c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa3ad; --link: #6cb2ff; --border: #2a2f36;
+    --chip: #1a1e24; --chip-on: #e6e8eb; --chip-on-fg: #0f1115; --card: #13161b; --accent: #6cb2ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header { padding: 40px 0 16px; border-bottom: 1px solid var(--border); }
+h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.links a { margin-right: 14px; white-space: nowrap; }
+.intro { margin: 16px 0 0; }
+.controls { position: sticky; top: 0; background: var(--bg); padding: 14px 0 10px; z-index: 5; border-bottom: 1px solid var(--border); }
+#q { width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); color: var(--fg); }
+.groups { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--border); background: var(--chip); color: var(--fg); border-radius: 999px;
+  padding: 3px 10px; font-size: 13px; cursor: pointer; }
+.chip.on { background: var(--chip-on); color: var(--chip-on-fg); border-color: var(--chip-on); }
+.count { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.layout { display: grid; grid-template-columns: 230px 1fr; gap: 28px; padding-top: 18px; padding-bottom: 40px; }
+nav.toc { position: sticky; top: 150px; align-self: start; max-height: calc(100vh - 170px); overflow: auto; font-size: 14px; }
+nav.toc .g { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 4px; }
+nav.toc a { display: block; padding: 2px 0; color: var(--fg); }
+nav.toc a span { color: var(--muted); }
+section h2 { font-size: 20px; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); scroll-margin-top: 150px; }
+section h2 .n { color: var(--muted); font-weight: normal; font-size: 15px; }
+.p { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.p:last-child { border-bottom: 0; }
+.t { font-weight: 600; }
+.meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.tldr { margin-top: 4px; }
+.pl { margin-top: 4px; font-size: 14px; }
+.pl a { margin-right: 12px; }
+.pl img { vertical-align: middle; height: 18px; }
+footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; padding: 20px 0 40px; }
+pre { background: var(--chip); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 13px; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { display: none; }
+  .controls { position: static; }
+  section h2 { scroll-margin-top: 10px; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Awesome Visual Tool-Use Agents</h1>
+    <p class="sub">A curated paper list of multimodal models that act on images, videos, screens, and the web through tools. Maintained by UCLA NLP.</p>
+    <div class="links">
+      <a href="https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent">GitHub list</a>
+      <a href="https://github.com/uclanlp/OpenVLHarness">OpenVLHarness</a>
+      <a href="https://arxiv.org/abs/2610.26860">OpenVLHarness paper</a>
+      <a href="https://openvlharness.github.io/">Project page</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <p class="intro">Visual tool-use agents solve tasks by calling tools and reasoning over what the tools return: cropping and zooming, drawing, running code, calling vision experts, searching the web, operating interfaces, and generating images. The benchmark sections follow the four task domains of <a href="https://github.com/uclanlp/OpenVLHarness">OpenVLHarness</a>: grounded perception, visual search and deep research, general VQA and hallucination, and spatial reasoning.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search titles, authors, TL;DRs, venues…" autocomplete="off">
+    <div class="groups" id="groups"></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc"></nav>
+  <main id="list"></main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h2 id="cite" style="font-size:18px;color:var(--fg)">Citation</h2>
+    <pre>@misc{uclanlp2026awesomevisualtooluseagent,
+  author       = {{UCLA NLP}},
+  title        = {Awesome-Visual-Tool-Use-Agent: Paper List of Visual Tool-Use Agents},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent}}
+}</pre>
+    <p>Missing a paper? Open an issue or a pull request on <a href="https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent">GitHub</a>. <span id="updated"></span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var data, group = "All";
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); };
+  function shortAuthors(a) {
+    var parts = a.split(", ");
+    return parts.length > 6 ? parts.slice(0, 5).join(", ") + ", … , " + parts[parts.length - 1] : a;
+  }
+  function card(p) {
+    var links = [];
+    if (p.arxiv) { links.push('<a href="https://arxiv.org/abs/' + p.arxiv + '">arXiv</a>'); links.push('<a href="https://arxiv.org/pdf/' + p.arxiv + '">PDF</a>'); }
+    else links.push('<a href="' + esc(p.url) + '">Link</a>');
+    if (p.code) links.push('<a href="' + esc(p.code) + '">Code</a>' + (p.repo ? ' <img alt="stars" loading="lazy" src="https://img.shields.io/github/stars/' + esc(p.repo) + '?style=social">' : ""));
+    if (p.project) links.push('<a href="' + esc(p.project) + '">Project</a>');
+    var meta = [p.date, p.venue && p.venue !== "arXiv.org" ? p.venue : ""].filter(Boolean).join(" · ");
+    return '<div class="p"><div class="t"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></div>' +
+      '<div class="meta">' + esc(shortAuthors(p.authors)) + (meta ? " · " + esc(meta) : "") + '</div>' +
+      (p.tldr ? '<div class="tldr">' + esc(p.tldr) + '</div>' : "") +
+      '<div class="pl">' + links.join("") + '</div></div>';
+  }
+  function render() {
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var html = "", toc = "", shown = 0;
+    data.groups.forEach(function (g) {
+      if (group !== "All" && g.name !== group) return;
+      var tocG = "";
+      g.sections.forEach(function (s) {
+        var ps = data.papers.filter(function (p) {
+          if (p.section !== s) return false;
+          var hay = (p.title + " " + p.authors + " " + p.tldr + " " + p.venue + " " + p.section).toLowerCase();
+          return terms.every(function (t) { return hay.indexOf(t) >= 0; });
+        });
+        if (!ps.length) return;
+        shown += ps.length;
+        html += '<section><h2 id="' + slug(s) + '">' + (data.emoji[s] || "") + " " + esc(s) + ' <span class="n">(' + ps.length + ')</span></h2>' + ps.map(card).join("") + "</section>";
+        tocG += '<a href="#' + slug(s) + '">' + esc(s) + ' <span>' + ps.length + '</span></a>';
+      });
+      if (tocG) toc += '<div class="g">' + esc(g.name) + '</div>' + tocG;
+    });
+    document.getElementById("list").innerHTML = html || '<p class="meta">No papers match.</p>';
+    document.getElementById("toc").innerHTML = toc;
+    document.getElementById("count").textContent = shown + " of " + data.papers.length + " papers";
+  }
+  function chips() {
+    var names = ["All"].concat(data.groups.map(function (g) { return g.name; }));
+    var el = document.getElementById("groups");
+    el.innerHTML = names.map(function (n) { return '<button class="chip' + (n === group ? " on" : "") + '" data-g="' + esc(n) + '">' + esc(n) + "</button>"; }).join("");
+    el.querySelectorAll("button").forEach(function (b) { b.onclick = function () { group = b.getAttribute("data-g"); chips(); render(); }; });
+  }
+  fetch("papers.json").then(function (r) { return r.json(); }).then(function (d) {
+    data = d; chips(); render();
+    if (d.updated) document.getElementById("updated").textContent = "Last updated " + d.updated + ".";
+    document.getElementById("q").addEventListener("input", render);
+  });
+})();
+</script>
+</body>
+</html>
