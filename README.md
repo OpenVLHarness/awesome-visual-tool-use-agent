@@ -1,6 +1,6 @@
 # Awesome Visual Tool-Use Agents: Website
 
-Source of https://openvlharness.github.io/Awesome-Visual-Tool-Use-Agent/, a searchable view of the paper list at [uclanlp/Awesome-Visual-Tool-Use-Agent](https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent).
+Source of https://openvlharness.github.io/awesome-visual-tool-use-agent/, a searchable view of the paper list at [uclanlp/Awesome-Visual-Tool-Use-Agent](https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent).
 
 To update after the list changes:
 
