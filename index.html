@@ -41,6 +41,14 @@ a:hover { text-decoration: underline; }
 .topnav { display: flex; gap: 22px; font-size: 14px; }
 .topnav a { color: var(--muted); }
 .topnav a:hover { color: var(--fg); text-decoration: none; }
+.topbar .wrap > .topnav { margin-left: auto; }
+.star { display: inline-flex; align-items: stretch; height: 30px; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden;
+  font-size: 13px; font-weight: 500; color: var(--fg); background: var(--bg); flex: none; }
+.star:hover { text-decoration: none; border-color: var(--fg); }
+.star-l { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
+.star-l svg { width: 14px; height: 14px; color: #e3b341; }
+.star-n { display: inline-flex; align-items: center; padding: 0 10px; border-left: 1px solid var(--border-strong); background: var(--surface); font-variant-numeric: tabular-nums; }
+.star-n[hidden] { display: none; }
 
 /* hero */
 .hero { padding: 64px 0 40px; }
@@ -161,6 +169,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .topnav { display: none; }
+  .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .brand span { display: none; }
   .hero { padding: 40px 0 28px; }
   .hero h1 { font-size: 32px; }
   .lede { font-size: 16px; }
@@ -188,8 +198,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#openvlharness">OpenVLHarness</a>
       <a href="#papers">Papers</a>
       <a href="#cite">Cite</a>
-      <a href="https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent">GitHub</a>
     </nav>
+    <a class="star" href="https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent" aria-label="Star on GitHub">
+      <span class="star-l"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>Star</span><span class="star-n" id="star-n" hidden></span>
+    </a>
   </div>
 </div>
 
@@ -434,6 +446,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   window.addEventListener("scroll", function () { totop.classList.toggle("show", window.scrollY > 900); }, { passive: true });
   totop.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
 
+  fetch("https://api.github.com/repos/uclanlp/Awesome-Visual-Tool-Use-Agent").then(function (r) { return r.ok ? r.json() : null; }).then(function (r) {
+    if (!r || typeof r.stargazers_count !== "number") return;
+    var n = r.stargazers_count, el = document.getElementById("star-n");
+    el.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : n; el.hidden = false;
+  }).catch(function () {});
   fetch("papers.json").then(function (r) { return r.json(); }).then(function (d) {
     data = d;
     d.groups.forEach(function (g, i) { gIndex[g.name] = i; g.sections.forEach(function (s) { sGroup[s] = g.name; }); });
