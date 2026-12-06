@@ -76,6 +76,19 @@ a:hover { text-decoration: underline; }
 /* taxonomy map */
 .map { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .map-col { display: grid; gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tile { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; color: var(--fg); box-shadow: var(--shadow); }
+.tile:hover { text-decoration: none; border-color: var(--border-strong); }
+.tile b { display: block; font-size: 15px; font-weight: 600; }
+.tile em { font-style: normal; color: var(--faint); font-size: 13px; }
+.tile .bar { margin: 12px 0 0; }
+.sisters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.sister { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; color: var(--fg); box-shadow: var(--shadow); }
+.sister:hover { text-decoration: none; border-color: var(--border-strong); }
+.sister .k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.sister b { display: block; font-size: 18px; margin: 4px 0 6px; letter-spacing: -0.01em; }
+.sister span { display: block; color: var(--muted); font-size: 14.5px; }
+.sister .go { display: block; margin-top: 12px; color: var(--accent); font-size: 14px; font-weight: 500; }
 .mg { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); }
 .mg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 12px; }
 .mg-head h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 10px; }
@@ -165,6 +178,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   nav.toc { display: none; }
   .companion { grid-template-columns: 1fr; }
   .map { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
@@ -179,6 +193,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
   .domains { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: 1fr; }
+  .sisters { grid-template-columns: 1fr; }
   .toolbar { position: static; }
   .count { margin-left: 0; width: 100%; }
   .seg { width: 100%; overflow-x: auto; }
@@ -197,6 +213,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#overview">Overview</a>
       <a href="#openvlharness">OpenVLHarness</a>
       <a href="#papers">Papers</a>
+      <a href="#more">More lists</a>
       <a href="#cite">Cite</a>
     </nav>
     <a class="star" href="https://github.com/uclanlp/Awesome-Visual-Tool-Use-Agent" aria-label="Star on GitHub">
@@ -220,7 +237,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
     <div class="stats">
       <div class="stat"><b id="s-papers">–</b><span>papers</span></div>
-      <div class="stat"><b id="s-topics">–</b><span>topics in 4 groups</span></div>
+      <div class="stat"><b id="s-topics">–</b><span id="s-topics-l">topics</span></div>
       <div class="stat"><b id="s-code">–</b><span>with official code</span></div>
       <div class="stat"><b id="s-updated">–</b><span>last updated</span></div>
     </div>
@@ -271,6 +288,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
 </section>
 
+<section class="block" id="more">
+  <div class="wrap">
+    <h2>More paper lists</h2>
+    <p class="desc">Sister lists that share this format: topic sections, one-line TL;DRs, and search.</p>
+    <div class="sisters">
+      <a class="sister" href="https://threesr.github.io/Awesome-Inference-Time-Scaling/">
+        <div class="k">Sister list</div>
+        <b>Awesome Inference-Time Scaling</b>
+        <span>Papers on spending more compute at inference time: search and verifiers, parallel and sequential scaling, agentic scaling, test-time training, and efficient reasoning.</span>
+        <div class="go">Open the list →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="cite">
   <div class="wrap">
     <h2>Citation</h2>
@@ -317,9 +349,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     var parts = a.split(", ");
     return parts.length > 6 ? parts.slice(0, 5).join(", ") + ", … , " + parts[parts.length - 1] : a;
   }
+  function venueLabel(v) {
+    v = (v || "").trim();
+    var m = v.match(/^arXiv(?:\.org)?(?:\s+\d{4})?\s*\((.*)\)$/i);
+    v = m ? m[1] : v.replace(/^arXiv(?:\.org)?(?:\s+\d{4})?\s*;?\s*/i, "");
+    v = v.replace(/^(accepted to|accepted at|published in|published at)\s+/i, "");
+    var SHORT = {
+      "Conference on Empirical Methods in Natural Language Processing": "EMNLP",
+      "International Conference on Learning Representations": "ICLR",
+      "Neural Information Processing Systems": "NeurIPS",
+      "Annual Meeting of the Association for Computational Linguistics": "ACL",
+      "International Conference on Machine Learning": "ICML",
+      "International Conference on Automated Software Engineering": "ASE",
+      "Computer Vision and Pattern Recognition": "CVPR"
+    };
+    v = SHORT[v] || v.replace(/^Findings of the Association for Computational Linguistics: /, "Findings of ");
+    return v;
+  }
   function card(p, showSection) {
     var tags = [];
-    if (p.venue && p.venue !== "arXiv.org") tags.push('<span class="tag venue">' + esc(p.venue) + "</span>");
+    var venue = venueLabel(p.venue);
+    if (venue) tags.push('<span class="tag venue">' + esc(venue) + "</span>");
     if (p.arxiv) {
       tags.push('<a class="tag" href="https://arxiv.org/abs/' + p.arxiv + '">arXiv ' + p.arxiv + "</a>");
       tags.push('<a class="tag" href="https://arxiv.org/pdf/' + p.arxiv + '">PDF</a>');
@@ -361,12 +411,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         g.sections.forEach(function (s) {
           var ps = hits.filter(function (p) { return p.section === s; });
           if (!ps.length) return;
-          html += '<div class="sec"><div class="sec-group" style="color:' + COLORS[gi] + '">' + esc(g.name) + '</div>' +
+          html += '<div class="sec">' + (data.groups.length > 1 ? '<div class="sec-group" style="color:' + COLORS[gi] + '">' + esc(g.name) + '</div>' : "") +
             '<div class="sec-head" id="' + slug(s) + '"><h3>' + esc(s) + '</h3><span class="n">' + ps.length + (ps.length === 1 ? " paper" : " papers") + '</span></div>' +
             '<div class="cards">' + ps.map(function (p) { return card(p, false); }).join("") + "</div></div>";
           tocG += '<a href="#' + slug(s) + '" data-id="' + slug(s) + '">' + esc(s) + " <span>" + ps.length + "</span></a>";
         });
-        if (tocG) toc += '<div class="g"><i class="dot" style="background:' + COLORS[gi] + '"></i>' + esc(g.name) + "</div>" + tocG;
+        if (tocG) toc += (data.groups.length > 1 ? '<div class="g"><i class="dot" style="background:' + COLORS[gi] + '"></i>' + esc(g.name) + "</div>" : '<div class="g">Topics</div>') + tocG;
       });
     }
     document.getElementById("list").innerHTML = html || '<p class="empty">No papers match. Try fewer words or clear the filters.</p>';
@@ -407,11 +457,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         g.sections.map(function (s) { return '<li><a href="#' + slug(s) + '" data-jump="' + esc(s) + '">' + esc(s) + " <em>" + (counts[s] || 0) + "</em></a></li>"; }).join("") +
         "</ul></div>";
     });
+    if (data.groups.length === 1) {
+      var secs = data.groups[0].sections, max = Math.max.apply(null, secs.map(function (s) { return counts[s] || 0; }));
+      document.getElementById("map").className = "tiles";
+      document.getElementById("map").innerHTML = secs.map(function (s) {
+        var n = counts[s] || 0;
+        return '<a class="tile" href="#' + slug(s) + '" data-jump="' + esc(s) + '"><b>' + esc(s) + "</b><em>" + n + (n === 1 ? " paper" : " papers") +
+          '</em><div class="bar"><i style="width:' + (100 * n / max) + '%;background:' + COLORS[0] + '"></i></div></a>';
+      }).join("");
+      return;
+    }
     // Methods (the largest group) gets its own column; the other groups stack beside it.
     var big = gIndex["Models and Methods"];
     document.getElementById("map").innerHTML = big === undefined ? '<div class="map-col">' + cards.join("") + "</div>" :
       '<div class="map-col">' + cards.filter(function (_, i) { return i !== big; }).join("") + '</div><div class="map-col">' + cards[big] + "</div>";
-    document.getElementById("domains").innerHTML = DOMAINS.map(function (d) {
+    var dom = document.getElementById("domains");
+    if (dom) dom.innerHTML = DOMAINS.map(function (d) {
       var sec = d[0] + " Benchmarks";
       return '<a class="domain" href="#' + slug(sec) + '" data-jump="' + esc(sec) + '" style="color:inherit;text-decoration:none"><i class="k">' + (counts[sec] || 0) + " benchmarks</i><b>" + esc(d[0]) + "</b><span>" + esc(d[1]) + "</span></a>";
     }).join("");
@@ -459,9 +520,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       return '<button data-g="' + esc(n) + '"' + (i === 0 ? ' class="on"' : "") + ">" + esc(n === "Data and Benchmarks" ? "Benchmarks" : n === "Models and Methods" ? "Methods" : n) + "</button>";
     }).join("");
     seg("groups", "data-g", function (v) { group = v; });
+    if (d.groups.length < 2) document.getElementById("groups").style.display = "none";
     seg("sort", "data-s", function (v) { sort = v; });
     document.getElementById("s-papers").textContent = d.papers.length;
     document.getElementById("s-topics").textContent = d.groups.reduce(function (a, g) { return a + g.sections.length; }, 0);
+    if (d.groups.length > 1) document.getElementById("s-topics-l").textContent = "topics in " + d.groups.length + " groups";
     document.getElementById("s-code").textContent = d.papers.filter(function (p) { return p.code; }).length;
     if (d.updated) {
       document.getElementById("s-updated").textContent = d.updated.replace(/^(\d{4})-(\d{2})-(\d{2})$/, function (_, y, m, dd) {
