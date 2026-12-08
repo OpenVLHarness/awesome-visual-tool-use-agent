@@ -694,7 +694,7 @@ pre.bib { margin: 0; position: relative; background: var(--surface); border: 1px
       D._venueAll[p._vf] = (D._venueAll[p._vf] || 0) + 1;
     });
     var key = function (p) { return p.arxiv || p.url; };
-    $("s-papers").textContent = new Set(P.map(key)).size;
+    $("s-papers").textContent = new Set(P.filter(function (p) { return p.venue !== "Product page"; }).map(key)).size;
     $("s-code").textContent = new Set(P.filter(function (p) { return p.code; }).map(key)).size;
     $("s-bench").textContent = new Set(P.filter(function (p) { return p.type; }).map(key)).size;
     $("s-secs").textContent = D.groups.reduce(function (a, g) { return a + g.sections.length; }, 0);
